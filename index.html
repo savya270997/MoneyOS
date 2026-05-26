@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoneyOS - Personal Finance Operating System</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">M</div>
+          <div>
+            <strong>MoneyOS</strong>
+            <span>Wealth command center</span>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="Primary">
+          <button class="nav-item active" data-section="dashboard">Snapshot</button>
+          <button class="nav-item" data-section="inputs">Inputs</button>
+          <button class="nav-item" data-section="daily">Daily log</button>
+          <button class="nav-item" data-section="goals">Goals</button>
+          <button class="nav-item" data-section="behavior">Behavior</button>
+          <button class="nav-item" data-section="budget">Anti-budget</button>
+          <button class="nav-item" data-section="debt">Debt</button>
+          <button class="nav-item" data-section="freedom">Freedom</button>
+          <button class="nav-item" data-section="invest">Invest</button>
+          <button class="nav-item" data-section="review">Review</button>
+          <button class="nav-item" data-section="analytics">Analytics</button>
+        </nav>
+        <div class="sidebar-card">
+          <span class="eyebrow">Coach note</span>
+          <p id="dailyQuote">Money is a tool for options, not a scorecard for shame.</p>
+        </div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation"></button>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+          <div>
+            <p class="eyebrow">Premium personal finance OS</p>
+            <h1>MoneyOS</h1>
+          </div>
+          <div class="top-actions">
+            <div class="streak-pill"><span id="streakCount">0</span> day streak</div>
+            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">◐</button>
+          </div>
+        </header>
+
+        <section class="onboarding glass" id="onboarding">
+          <div>
+            <p class="eyebrow">Start sharp</p>
+            <h2>Turn your money into a system.</h2>
+            <p>MoneyOS ships with demo data. Keep it, tune it, or import your own backup.</p>
+          </div>
+          <div class="onboarding-actions">
+            <button class="primary" id="useDemoBtn">Use demo setup</button>
+            <button class="ghost" data-section-link="inputs">Customize inputs</button>
+            <button class="ghost" id="dismissOnboarding">Hide</button>
+          </div>
+        </section>
+
+        <section class="view active" id="dashboard">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Financial snapshot</p>
+              <h2>Your current money position</h2>
+            </div>
+            <div class="score-ring" id="scoreRing"><span id="healthScore">0</span></div>
+          </div>
+
+          <div class="metric-grid" id="metricGrid"></div>
+
+          <div class="grid two">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Cash flow rhythm</h3>
+                <span id="cashFlowStatus" class="status-chip"></span>
+              </div>
+              <canvas id="cashFlowChart" height="240"></canvas>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Health diagnostics</h3>
+                <span class="status-chip gold">Live</span>
+              </div>
+              <div class="insight-list" id="smartAlerts"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="inputs">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Data engine</p>
+              <h2>Local inputs and backup</h2>
+            </div>
+            <div class="button-row">
+              <button class="ghost" id="exportBtn">Export JSON</button>
+              <label class="ghost file-label">Import JSON<input type="file" id="importFile" accept="application/json" /></label>
+              <button class="danger" id="resetBtn">Reset</button>
+            </div>
+          </div>
+
+          <div class="stack">
+            <form class="panel form-panel" id="quickMoneyForm">
+              <div class="panel-head">
+                <div>
+                  <h3>Quick money profile</h3>
+                  <p class="muted">Enter the few numbers that matter. MoneyOS will organize the rest.</p>
+                </div>
+                <span class="status-chip gold">Simple mode</span>
+              </div>
+              <div class="simple-grid">
+                <label>Monthly take-home income<input type="number" data-simple="income" min="0" /></label>
+                <label>Essential monthly spending<input type="number" data-simple="essentials" min="0" /></label>
+                <label>Lifestyle and fun spending<input type="number" data-simple="lifestyle" min="0" /></label>
+                <label>Monthly EMI / debt payment<input type="number" data-simple="emi" min="0" /></label>
+                <label>Monthly investing / SIP<input type="number" data-simple="monthlyInvest" min="0" /></label>
+                <label>Debt remaining<input type="number" data-simple="debt" min="0" /></label>
+                <label>Emergency fund<input type="number" data-simple="emergency" min="0" /></label>
+                <label>Cash and bank balance<input type="number" data-simple="cash" min="0" /></label>
+                <label>Current investments<input type="number" data-simple="investmentValue" min="0" /></label>
+                <label>Age<input type="number" data-simple="age" min="18" /></label>
+                <label>Risk style<select data-simple="risk"><option>conservative</option><option>moderate</option><option>aggressive</option></select></label>
+                <label>Job stability<select data-simple="jobStability"><option>low</option><option>medium</option><option>high</option></select></label>
+              </div>
+            </form>
+
+            <details class="panel advanced-panel">
+              <summary>
+                <span>
+                  <strong>Advanced editors</strong>
+                  <small>Optional category-level control</small>
+                </span>
+              </summary>
+              <div class="advanced-grid">
+                <article>
+                <div class="panel-head">
+                  <h3>Expense categories</h3>
+                  <button class="small" id="addExpense">Add</button>
+                </div>
+                <div class="editable-list expense-list" id="expenseList"></div>
+                </article>
+                <article>
+                <div class="panel-head">
+                  <h3>Debts</h3>
+                  <button class="small" id="addDebt">Add</button>
+                </div>
+                <div class="editable-list" id="debtList"></div>
+                </article>
+                <article>
+                <div class="panel-head">
+                  <h3>Investments</h3>
+                  <button class="small" id="addInvestment">Add</button>
+                </div>
+                <div class="editable-list" id="investmentList"></div>
+                </article>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="view" id="daily">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Daily expense capture</p>
+              <h2>Log spending in seconds</h2>
+            </div>
+            <span class="status-chip" id="voiceStatus">Voice ready</span>
+          </div>
+
+          <div class="grid two">
+            <article class="panel expense-capture">
+              <div class="panel-head">
+                <div>
+                  <h3>Quick add</h3>
+                  <p class="muted">Try: “coffee 180”, “paid 1200 for groceries”, or “Uber 450”.</p>
+                </div>
+                <button class="primary mic-button" id="voiceExpenseBtn" aria-pressed="false">Start voice</button>
+              </div>
+              <form id="dailyExpenseForm" class="daily-form">
+                <label>Say or type expense<input id="expensePhrase" type="text" placeholder="Lunch 320 at office cafe" autocomplete="off" /></label>
+                <div class="simple-grid compact">
+                  <label>Amount<input id="expenseAmount" type="number" min="0" placeholder="320" /></label>
+                  <label>Name / merchant<input id="expenseName" type="text" placeholder="Lunch" /></label>
+                  <label>Category<select id="expenseCategory"></select></label>
+                  <label>Date<input id="expenseDate" type="date" /></label>
+                  <label>Time<input id="expenseTime" type="time" /></label>
+                </div>
+                <div class="form-actions">
+                  <button class="primary" id="dailySubmitBtn" type="submit">Add expense</button>
+                  <button class="ghost hidden" id="cancelDailyEdit" type="button">Cancel edit</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>This month</h3>
+                <span class="status-chip gold" id="dailyMonthTotal">₹0</span>
+              </div>
+              <div class="insight-list" id="dailyInsights"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Recent expenses</h3>
+              <button class="ghost" id="clearDailyExpenses">Clear daily log</button>
+            </div>
+            <div class="transaction-list" id="dailyExpenseList"></div>
+          </article>
+        </section>
+
+        <section class="view" id="goals">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Goal vault</p>
+              <h2>Plan the life money is for</h2>
+            </div>
+            <span class="status-chip gold" id="goalMonthlyNeed">₹0/mo</span>
+          </div>
+
+          <div class="grid two">
+            <form class="panel goal-form" id="goalForm">
+              <div class="panel-head">
+                <div>
+                  <h3>Add a goal</h3>
+                  <p class="muted">Travel, car, home, education, wedding, freedom fund, or anything else.</p>
+                </div>
+              </div>
+              <div class="simple-grid compact">
+                <label>Goal name<input id="goalName" type="text" placeholder="Japan trip" /></label>
+                <label>Type<select id="goalType"><option>Travel</option><option>Car</option><option>Home</option><option>Education</option><option>Wedding</option><option>Emergency</option><option>Freedom</option><option>Custom</option></select></label>
+                <label>Target amount<input id="goalTarget" type="number" min="0" placeholder="250000" /></label>
+                <label>Already saved<input id="goalSaved" type="number" min="0" placeholder="30000" /></label>
+                <label>Target date<input id="goalDate" type="date" /></label>
+                <label>Priority<select id="goalPriority"><option>High</option><option>Medium</option><option>Low</option></select></label>
+              </div>
+              <div class="form-actions">
+                <button class="primary" id="goalSubmitBtn" type="submit">Add goal</button>
+                <button class="ghost hidden" id="cancelGoalEdit" type="button">Cancel edit</button>
+              </div>
+            </form>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Goal strategy</h3>
+                <span class="status-chip" id="goalCount">0 goals</span>
+              </div>
+              <div class="insight-list" id="goalInsights"></div>
+            </article>
+          </div>
+
+          <div class="goal-grid" id="goalList"></div>
+        </section>
+
+        <section class="view" id="behavior">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Behavioral finance</p>
+              <h2>Money personality analyzer</h2>
+            </div>
+          </div>
+          <div class="grid three" id="behaviorCards"></div>
+        </section>
+
+        <section class="view" id="budget">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Anti-budget</p>
+              <h2>Pay-yourself-first allocation</h2>
+            </div>
+          </div>
+          <div class="grid two">
+            <article class="panel">
+              <h3>Recommended vs actual</h3>
+              <div id="allocationList" class="allocation-list"></div>
+            </article>
+            <article class="panel">
+              <h3>Automation suggestions</h3>
+              <div class="insight-list" id="automationTips"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="debt">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Debt destruction</p>
+              <h2>Payoff planner</h2>
+            </div>
+            <select id="debtMethod" class="control"><option value="avalanche">Avalanche</option><option value="snowball">Snowball</option><option value="hybrid">Hybrid</option></select>
+          </div>
+          <div class="grid two">
+            <article class="panel">
+              <h3>Repayment order</h3>
+              <div id="debtPlaybook" class="timeline"></div>
+            </article>
+            <article class="panel">
+              <h3>Payoff timeline</h3>
+              <canvas id="debtChart" height="250"></canvas>
+              <div class="mini-stats" id="debtStats"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="freedom">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Safety and freedom</p>
+              <h2>Emergency fund and freedom number</h2>
+            </div>
+          </div>
+          <div class="grid three" id="freedomCards"></div>
+        </section>
+
+        <section class="view" id="invest">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Portfolio builder</p>
+              <h2>Bogleheads-inspired plan</h2>
+            </div>
+          </div>
+          <div class="grid two">
+            <article class="panel">
+              <h3>Asset allocation</h3>
+              <div id="portfolioPlans" class="allocation-list"></div>
+            </article>
+            <article class="panel">
+              <h3>Future value projection</h3>
+              <canvas id="investmentChart" height="250"></canvas>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="review">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">20-minute ritual</p>
+              <h2>Monthly money review</h2>
+            </div>
+            <button class="primary" id="saveReview">Save review</button>
+          </div>
+          <div class="grid two">
+            <article class="panel">
+              <h3>Coach checklist</h3>
+              <div id="reviewChecklist" class="check-list"></div>
+            </article>
+            <article class="panel">
+              <h3>Reflection log</h3>
+              <div class="form-grid single" id="reviewQuestions"></div>
+            </article>
+          </div>
+          <article class="panel review-archive">
+            <div class="panel-head">
+              <div>
+                <h3>Saved review reports</h3>
+                <p class="muted">Open any saved month and copy the full report.</p>
+              </div>
+            </div>
+            <div id="reviewReports" class="report-list"></div>
+          </article>
+        </section>
+
+        <section class="view" id="analytics">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Advanced analytics</p>
+              <h2>Trends, leaks and momentum</h2>
+            </div>
+          </div>
+          <div class="grid two">
+            <article class="panel"><h3>Expense breakdown</h3><canvas id="expenseChart" height="250"></canvas></article>
+            <article class="panel"><h3>Wealth trend</h3><canvas id="wealthChart" height="250"></canvas></article>
+            <article class="panel"><h3>Last 30 days heatmap</h3><div id="heatmap" class="heatmap"></div></article>
+            <article class="panel"><h3>Leak detector</h3><div id="leakCards" class="insight-list"></div></article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-tabs" aria-label="Quick mobile navigation">
+        <button class="bottom-tab active" data-section="dashboard"><span>Snapshot</span></button>
+        <button class="bottom-tab" data-section="daily"><span>Daily</span></button>
+        <button class="bottom-tab" data-section="goals"><span>Goals</span></button>
+      </nav>
+    </div>
+  </body>
+</html>
