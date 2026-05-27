@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -6,7 +6,10 @@
     <title>MoneyOS - Personal Finance Operating System</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link rel="stylesheet" href="style.css" />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+      defer
+    ></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -20,7 +23,9 @@
           </div>
         </div>
         <nav class="nav-list" aria-label="Primary">
-          <button class="nav-item active" data-section="dashboard">Snapshot</button>
+          <button class="nav-item active" data-section="dashboard">
+            Snapshot
+          </button>
           <button class="nav-item" data-section="inputs">Inputs</button>
           <button class="nav-item" data-section="daily">Daily log</button>
           <button class="nav-item" data-section="goals">Goals</button>
@@ -34,21 +39,42 @@
         </nav>
         <div class="sidebar-card">
           <span class="eyebrow">Coach note</span>
-          <p id="dailyQuote">Money is a tool for options, not a scorecard for shame.</p>
+          <p id="dailyQuote">
+            Money is a tool for options, not a scorecard for shame.
+          </p>
         </div>
       </aside>
-      <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation"></button>
+      <button
+        class="sidebar-backdrop"
+        id="sidebarBackdrop"
+        aria-label="Close navigation"
+      ></button>
 
       <main class="main">
         <header class="topbar">
-          <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+          <button
+            class="icon-button mobile-menu"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
           <div>
             <p class="eyebrow">Premium personal finance OS</p>
             <h1>MoneyOS</h1>
           </div>
           <div class="top-actions">
-            <div class="streak-pill"><span id="streakCount">0</span> day streak</div>
-            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">◐</button>
+            <div class="streak-pill">
+              <span id="streakCount">0</span> day streak
+            </div>
+            <button
+              class="icon-button"
+              id="themeToggle"
+              aria-label="Toggle theme"
+            >
+              ◐
+            </button>
           </div>
         </header>
 
@@ -56,11 +82,16 @@
           <div>
             <p class="eyebrow">Start sharp</p>
             <h2>Turn your money into a system.</h2>
-            <p>MoneyOS ships with demo data. Keep it, tune it, or import your own backup.</p>
+            <p>
+              MoneyOS ships with demo data. Keep it, tune it, or import your own
+              backup.
+            </p>
           </div>
           <div class="onboarding-actions">
             <button class="primary" id="useDemoBtn">Use demo setup</button>
-            <button class="ghost" data-section-link="inputs">Customize inputs</button>
+            <button class="ghost" data-section-link="inputs">
+              Customize inputs
+            </button>
             <button class="ghost" id="dismissOnboarding">Hide</button>
           </div>
         </section>
@@ -71,7 +102,9 @@
               <p class="eyebrow">Financial snapshot</p>
               <h2>Your current money position</h2>
             </div>
-            <div class="score-ring" id="scoreRing"><span id="healthScore">0</span></div>
+            <div class="score-ring" id="scoreRing">
+              <span id="healthScore">0</span>
+            </div>
           </div>
 
           <div class="metric-grid" id="metricGrid"></div>
@@ -102,7 +135,12 @@
             </div>
             <div class="button-row">
               <button class="ghost" id="exportBtn">Export JSON</button>
-              <label class="ghost file-label">Import JSON<input type="file" id="importFile" accept="application/json" /></label>
+              <label class="ghost file-label"
+                >Import JSON<input
+                  type="file"
+                  id="importFile"
+                  accept="application/json"
+              /></label>
               <button class="danger" id="resetBtn">Reset</button>
             </div>
           </div>
@@ -112,23 +150,85 @@
               <div class="panel-head">
                 <div>
                   <h3>Quick money profile</h3>
-                  <p class="muted">Enter the few numbers that matter. MoneyOS will organize the rest.</p>
+                  <p class="muted">
+                    Enter the few numbers that matter. MoneyOS will organize the
+                    rest.
+                  </p>
                 </div>
                 <span class="status-chip gold">Simple mode</span>
               </div>
               <div class="simple-grid">
-                <label>Monthly take-home income<input type="number" data-simple="income" min="0" /></label>
-                <label>Essential monthly spending<input type="number" data-simple="essentials" min="0" /></label>
-                <label>Lifestyle and fun spending<input type="number" data-simple="lifestyle" min="0" /></label>
-                <label>Monthly EMI / debt payment<input type="number" data-simple="emi" min="0" /></label>
-                <label>Monthly investing / SIP<input type="number" data-simple="monthlyInvest" min="0" /></label>
-                <label>Debt remaining<input type="number" data-simple="debt" min="0" /></label>
-                <label>Emergency fund<input type="number" data-simple="emergency" min="0" /></label>
-                <label>Cash and bank balance<input type="number" data-simple="cash" min="0" /></label>
-                <label>Current investments<input type="number" data-simple="investmentValue" min="0" /></label>
-                <label>Age<input type="number" data-simple="age" min="18" /></label>
-                <label>Risk style<select data-simple="risk"><option>conservative</option><option>moderate</option><option>aggressive</option></select></label>
-                <label>Job stability<select data-simple="jobStability"><option>low</option><option>medium</option><option>high</option></select></label>
+                <label
+                  >Monthly take-home income<input
+                    type="number"
+                    data-simple="income"
+                    min="0"
+                /></label>
+                <label
+                  >Essential monthly spending<input
+                    type="number"
+                    data-simple="essentials"
+                    min="0"
+                /></label>
+                <label
+                  >Lifestyle and fun spending<input
+                    type="number"
+                    data-simple="lifestyle"
+                    min="0"
+                /></label>
+                <label
+                  >Monthly EMI / debt payment<input
+                    type="number"
+                    data-simple="emi"
+                    min="0"
+                /></label>
+                <label
+                  >Monthly investing / SIP<input
+                    type="number"
+                    data-simple="monthlyInvest"
+                    min="0"
+                /></label>
+                <label
+                  >Debt remaining<input
+                    type="number"
+                    data-simple="debt"
+                    min="0"
+                /></label>
+                <label
+                  >Emergency fund<input
+                    type="number"
+                    data-simple="emergency"
+                    min="0"
+                /></label>
+                <label
+                  >Cash and bank balance<input
+                    type="number"
+                    data-simple="cash"
+                    min="0"
+                /></label>
+                <label
+                  >Current investments<input
+                    type="number"
+                    data-simple="investmentValue"
+                    min="0"
+                /></label>
+                <label
+                  >Age<input type="number" data-simple="age" min="18"
+                /></label>
+                <label
+                  >Risk style<select data-simple="risk">
+                    <option>conservative</option>
+                    <option>moderate</option>
+                    <option>aggressive</option>
+                  </select></label
+                >
+                <label
+                  >Job stability<select data-simple="jobStability">
+                    <option>low</option>
+                    <option>medium</option>
+                    <option>high</option>
+                  </select></label
+                >
               </div>
             </form>
 
@@ -141,25 +241,27 @@
               </summary>
               <div class="advanced-grid">
                 <article>
-                <div class="panel-head">
-                  <h3>Expense categories</h3>
-                  <button class="small" id="addExpense">Add</button>
-                </div>
-                <div class="editable-list expense-list" id="expenseList"></div>
+                  <div class="panel-head">
+                    <h3>Expense categories</h3>
+                    <button class="small" id="addExpense">Add</button>
+                  </div>
+                  <div
+                    class="editable-list expense-list"
+                    id="expenseList"
+                  ></div>
+                </article>
+                  <div class="panel-head">
+                    <h3>Debts</h3>
+                    <button class="small" id="addDebt">Add</button>
+                  </div>
+                  <div class="editable-list" id="debtList"></div>
                 </article>
                 <article>
-                <div class="panel-head">
-                  <h3>Debts</h3>
-                  <button class="small" id="addDebt">Add</button>
-                </div>
-                <div class="editable-list" id="debtList"></div>
-                </article>
-                <article>
-                <div class="panel-head">
-                  <h3>Investments</h3>
-                  <button class="small" id="addInvestment">Add</button>
-                </div>
-                <div class="editable-list" id="investmentList"></div>
+                  <div class="panel-head">
+                    <h3>Investments</h3>
+                    <button class="small" id="addInvestment">Add</button>
+                  </div>
+                  <div class="editable-list" id="investmentList"></div>
                 </article>
               </div>
             </details>
@@ -180,22 +282,55 @@
               <div class="panel-head">
                 <div>
                   <h3>Quick add</h3>
-                  <p class="muted">Try: “coffee 180”, “paid 1200 for groceries”, or “Uber 450”.</p>
+                  <p class="muted">
+                    Try: “coffee 180”, “paid 1200 for groceries”, or “Uber 450”.
+                  </p>
                 </div>
-                <button class="primary mic-button" id="voiceExpenseBtn" aria-pressed="false">Start voice</button>
+                <button
+                  class="primary mic-button"
+                  id="voiceExpenseBtn"
+                  aria-pressed="false"
+                >
+                  Start voice
+                </button>
               </div>
               <form id="dailyExpenseForm" class="daily-form">
-                <label>Say or type expense<input id="expensePhrase" type="text" placeholder="Lunch 320 at office cafe" autocomplete="off" /></label>
+                <label
+                  >Say or type expense<input
+                    id="expensePhrase"
+                    type="text"
+                    placeholder="Lunch 320 at office cafe"
+                    autocomplete="off"
+                /></label>
                 <div class="simple-grid compact">
-                  <label>Amount<input id="expenseAmount" type="number" min="0" placeholder="320" /></label>
-                  <label>Name / merchant<input id="expenseName" type="text" placeholder="Lunch" /></label>
+                  <label
+                    >Amount<input
+                      id="expenseAmount"
+                      type="number"
+                      min="0"
+                      placeholder="320"
+                  /></label>
+                  <label
+                    >Name / merchant<input
+                      id="expenseName"
+                      type="text"
+                      placeholder="Lunch"
+                  /></label>
                   <label>Category<select id="expenseCategory"></select></label>
                   <label>Date<input id="expenseDate" type="date" /></label>
                   <label>Time<input id="expenseTime" type="time" /></label>
                 </div>
                 <div class="form-actions">
-                  <button class="primary" id="dailySubmitBtn" type="submit">Add expense</button>
-                  <button class="ghost hidden" id="cancelDailyEdit" type="button">Cancel edit</button>
+                  <button class="primary" id="dailySubmitBtn" type="submit">
+                    Add expense
+                  </button>
+                  <button
+                    class="ghost hidden"
+                    id="cancelDailyEdit"
+                    type="button"
+                  >
+                    Cancel edit
+                  </button>
                 </div>
               </form>
             </article>
@@ -212,7 +347,9 @@
           <article class="panel">
             <div class="panel-head">
               <h3>Recent expenses</h3>
-              <button class="ghost" id="clearDailyExpenses">Clear daily log</button>
+              <button class="ghost" id="clearDailyExpenses">
+                Clear daily log
+              </button>
             </div>
             <div class="transaction-list" id="dailyExpenseList"></div>
           </article>
@@ -232,20 +369,61 @@
               <div class="panel-head">
                 <div>
                   <h3>Add a goal</h3>
-                  <p class="muted">Travel, car, home, education, wedding, freedom fund, or anything else.</p>
+                  <p class="muted">
+                    Travel, car, home, education, wedding, freedom fund, or
+                    anything else.
+                  </p>
                 </div>
               </div>
               <div class="simple-grid compact">
-                <label>Goal name<input id="goalName" type="text" placeholder="Japan trip" /></label>
-                <label>Type<select id="goalType"><option>Travel</option><option>Car</option><option>Home</option><option>Education</option><option>Wedding</option><option>Emergency</option><option>Freedom</option><option>Custom</option></select></label>
-                <label>Target amount<input id="goalTarget" type="number" min="0" placeholder="250000" /></label>
-                <label>Already saved<input id="goalSaved" type="number" min="0" placeholder="30000" /></label>
+                <label
+                  >Goal name<input
+                    id="goalName"
+                    type="text"
+                    placeholder="XYZ trip"
+                /></label>
+                <label
+                  >Type<select id="goalType">
+                    <option>Travel</option>
+                    <option>Car</option>
+                    <option>Home</option>
+                    <option>Education</option>
+                    <option>Wedding</option>
+                    <option>Emergency</option>
+                    <option>Freedom</option>
+                    <option>Custom</option>
+                  </select></label
+                >
+                <label
+                  >Target amount<input
+                    id="goalTarget"
+                    type="number"
+                    min="0"
+                    placeholder="250000"
+                /></label>
+                <label
+                  >Already saved<input
+                    id="goalSaved"
+                    type="number"
+                    min="0"
+                    placeholder="30000"
+                /></label>
                 <label>Target date<input id="goalDate" type="date" /></label>
-                <label>Priority<select id="goalPriority"><option>High</option><option>Medium</option><option>Low</option></select></label>
+                <label
+                  >Priority<select id="goalPriority">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                  </select></label
+                >
               </div>
               <div class="form-actions">
-                <button class="primary" id="goalSubmitBtn" type="submit">Add goal</button>
-                <button class="ghost hidden" id="cancelGoalEdit" type="button">Cancel edit</button>
+                <button class="primary" id="goalSubmitBtn" type="submit">
+                  Add goal
+                </button>
+                <button class="ghost hidden" id="cancelGoalEdit" type="button">
+                  Cancel edit
+                </button>
               </div>
             </form>
 
@@ -296,7 +474,11 @@
               <p class="eyebrow">Debt destruction</p>
               <h2>Payoff planner</h2>
             </div>
-            <select id="debtMethod" class="control"><option value="avalanche">Avalanche</option><option value="snowball">Snowball</option><option value="hybrid">Hybrid</option></select>
+            <select id="debtMethod" class="control">
+              <option value="avalanche">Avalanche</option>
+              <option value="snowball">Snowball</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
           </div>
           <div class="grid two">
             <article class="panel">
@@ -362,7 +544,9 @@
             <div class="panel-head">
               <div>
                 <h3>Saved review reports</h3>
-                <p class="muted">Open any saved month and copy the full report.</p>
+                <p class="muted">
+                  Open any saved month and copy the full report.
+                </p>
               </div>
             </div>
             <div id="reviewReports" class="report-list"></div>
@@ -377,18 +561,36 @@
             </div>
           </div>
           <div class="grid two">
-            <article class="panel"><h3>Expense breakdown</h3><canvas id="expenseChart" height="250"></canvas></article>
-            <article class="panel"><h3>Wealth trend</h3><canvas id="wealthChart" height="250"></canvas></article>
-            <article class="panel"><h3>Last 30 days heatmap</h3><div id="heatmap" class="heatmap"></div></article>
-            <article class="panel"><h3>Leak detector</h3><div id="leakCards" class="insight-list"></div></article>
+            <article class="panel">
+              <h3>Expense breakdown</h3>
+              <canvas id="expenseChart" height="250"></canvas>
+            </article>
+            <article class="panel">
+              <h3>Wealth trend</h3>
+              <canvas id="wealthChart" height="250"></canvas>
+            </article>
+            <article class="panel">
+              <h3>Last 30 days heatmap</h3>
+              <div id="heatmap" class="heatmap"></div>
+            </article>
+            <article class="panel">
+              <h3>Leak detector</h3>
+              <div id="leakCards" class="insight-list"></div>
+            </article>
           </div>
         </section>
       </main>
 
       <nav class="bottom-tabs" aria-label="Quick mobile navigation">
-        <button class="bottom-tab active" data-section="dashboard"><span>Snapshot</span></button>
-        <button class="bottom-tab" data-section="daily"><span>Daily</span></button>
-        <button class="bottom-tab" data-section="goals"><span>Goals</span></button>
+        <button class="bottom-tab active" data-section="dashboard">
+          <span>Snapshot</span>
+        </button>
+        <button class="bottom-tab" data-section="daily">
+          <span>Daily</span>
+        </button>
+        <button class="bottom-tab" data-section="goals">
+          <span>Goals</span>
+        </button>
       </nav>
     </div>
   </body>
